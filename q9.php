@@ -1,32 +1,32 @@
 <?php
-// Initialize messages
+
 $successMsg = "";
 $errorMsg = "";
 
-// Check if form is submitted
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // Sanitize inputs
+    
     $name = htmlspecialchars(trim($_POST['name']));
     $email = filter_var(trim($_POST['email']), FILTER_SANITIZE_EMAIL);
     $age = filter_var(trim($_POST['age']), FILTER_SANITIZE_NUMBER_INT);
 
-    // Validate inputs
+    
     if (empty($name) || empty($email) || empty($age)) {
         $errorMsg = "All fields are required!";
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errorMsg = "Invalid email format!";
     } else {
-        // CSV header
+        
         $fileExists = file_exists("data.csv");
         if (!$fileExists) {
             file_put_contents("data.csv", "Name,Email,Age\n", FILE_APPEND | LOCK_EX);
         }
 
-        // Prepare CSV line
+        
         $data = [$name, $email, $age];
         $csvLine = implode(",", $data) . "\n";
 
-        // Append to file
+        
         file_put_contents("data.csv", $csvLine, FILE_APPEND | LOCK_EX);
 
         $successMsg = "Your data has been submitted successfully!";
@@ -43,7 +43,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <style>
         body {
             font-family: Arial, sans-serif;
-            background-color: #fdf6e3; /* pastel cream */
+            background-color: #fdf6e3; 
             display: flex;
             justify-content: center;
             align-items: center;
@@ -51,7 +51,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             margin: 0;
         }
         .container {
-            background-color: #ffefc5; /* pastel yellow */
+            background-color: #ffefc5;
             padding: 30px;
             border-radius: 15px;
             box-shadow: 0 0 10px rgba(0,0,0,0.1);
@@ -59,7 +59,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
         h2 {
             text-align: center;
-            color: #6a5acd; /* pastel purple */
+            color: #6a5acd; 
         }
         input[type="text"], input[type="email"], input[type="number"] {
             width: 100%;
@@ -69,7 +69,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             border-radius: 8px;
         }
         input[type="submit"] {
-            background-color: #add8e6; /* pastel blue */
+            background-color: #add8e6;
             border: none;
             padding: 10px 20px;
             border-radius: 8px;
@@ -105,3 +105,4 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </div>
 </body>
 </html>
+
